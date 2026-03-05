@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-charcoal;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-forest text-white px-8 py-3.5 font-sans font-semibold text-sm uppercase tracking-[0.15em] transition-all duration-300 hover:bg-forest-light hover:shadow-forest active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply border-2 border-charcoal text-charcoal px-8 py-3 font-sans font-semibold text-sm uppercase tracking-[0.15em] transition-all duration-300 hover:bg-charcoal hover:text-white active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply bg-gold text-white px-8 py-3.5 font-sans font-semibold text-sm uppercase tracking-[0.15em] transition-all duration-300 hover:bg-gold-light hover:shadow-gold active:scale-[0.98];
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl text-charcoal leading-tight;
+  }
+
+  .section-subheading {
+    @apply text-warm-gray text-base md:text-lg font-light max-w-2xl mx-auto mt-4;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-elegant-lg hover:-translate-y-1;
+  }
+
+  .input-field {
+    @apply w-full border border-stone px-4 py-3 text-sm font-sans bg-white/80 backdrop-blur-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold placeholder:text-warm-gray;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full;
+  }
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #B8945F;
+  border-radius: 20px;
+}
+
+/* Announcement bar animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Stagger animation helper */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+/* Image zoom on hover */
+.img-zoom {
+  @apply overflow-hidden;
+}
+
+.img-zoom img {
+  @apply transition-transform duration-700 ease-out;
+}
+
+.img-zoom:hover img {
+  @apply scale-110;
+}
+
+/* Gradient text */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-gold via-saffron to-gold;
+}

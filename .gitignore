@@ -1,0 +1,39 @@
+# Java/Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Node/React
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project Specific
+apache-maven-3.9.6/
+maven.zip
+uploads/
+run_log.txt
+run_log_utf8.txt
+WhatsApp*
+test_order.json
+test_order_api.ps1
