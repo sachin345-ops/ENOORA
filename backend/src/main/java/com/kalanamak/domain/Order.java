@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -39,6 +40,10 @@ public class Order {
 
     private String paymentId;
     private String paymentStatus;
+
+    private String trackingNumber;
+    private String courierPartner;
+    private LocalDate estimatedDeliveryDate;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "shipping_address_id")

@@ -3,7 +3,7 @@ import { Layout } from '@/components/layout/Layout';
 import { useCartStore } from '@/store/cartStore';
 import { ShoppingBag, Check, Leaf, Shield, Truck, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import api from '@/lib/axios';
+import api from '@/services/api';
 
 interface Product {
     id: number;

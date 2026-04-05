@@ -41,6 +41,9 @@ interface Order {
     paymentMethod: string;
     items: OrderItem[];
     createdAt?: string;
+    trackingNumber?: string;
+    courierPartner?: string;
+    estimatedDeliveryDate?: string;
 }
 
 export default function AccountPage() {
@@ -259,7 +262,12 @@ export default function AccountPage() {
                                                     ))}
                                                 </div>
                                                 <div className="mt-6 flex justify-end gap-4">
-                                                    <button className="text-xs font-bold uppercase tracking-wider text-forest hover:underline">Track Harvest</button>
+                                                    <button 
+                                                        onClick={() => navigate(`/track?id=${order.id}&email=${profile?.email}`)}
+                                                        className="text-xs font-bold uppercase tracking-wider text-forest hover:underline"
+                                                    >
+                                                        Track Harvest
+                                                    </button>
                                                     <button className="text-xs font-bold uppercase tracking-wider text-charcoal hover:underline">Download Invoice</button>
                                                 </div>
                                             </div>
