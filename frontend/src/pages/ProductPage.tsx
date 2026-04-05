@@ -5,7 +5,7 @@ import { ShoppingBag, Star, Check, Leaf, Shield, Truck, UserCircle } from 'lucid
 import { useCartStore } from '@/store/cartStore';
 import { useAuthStore } from '@/store/authStore';
 import { format } from 'date-fns';
-import api from '@/lib/axios';
+import api from '@/services/api';
 import toast from 'react-hot-toast';
 
 interface Review {

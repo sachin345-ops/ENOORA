@@ -36,4 +36,19 @@ public class OrderController {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
         return ResponseEntity.ok(service.getMyOrders(user));
     }
+
+    @GetMapping("/track")
+    public ResponseEntity<OrderDTO> trackOrder(@RequestParam("id") Long id, @RequestParam("email") String email) {
+        return ResponseEntity.ok(service.trackOrder(id, email));
+    }
+
+    @PatchMapping("/{id}/tracking")
+    public ResponseEntity<OrderDTO> updateTracking(
+            @PathVariable("id") Long id,
+            @RequestParam("trackingNumber") String trackingNumber,
+            @RequestParam("courierPartner") String courierPartner,
+            @RequestParam("estimatedDeliveryDate") String estimatedDeliveryDate) {
+        java.time.LocalDate edd = java.time.LocalDate.parse(estimatedDeliveryDate);
+        return ResponseEntity.ok(service.updateTrackingInfo(id, trackingNumber, courierPartner, edd));
+    }
 }

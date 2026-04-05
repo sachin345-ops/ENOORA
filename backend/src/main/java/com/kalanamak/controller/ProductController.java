@@ -2,11 +2,14 @@ package com.kalanamak.controller;
 
 import com.kalanamak.dto.ProductDTO;
 import com.kalanamak.service.ProductService;
+import com.kalanamak.service.FileStorageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/products")
@@ -14,6 +17,7 @@ import java.util.List;
 public class ProductController {
 
     private final ProductService service;
+    private final FileStorageService fileStorageService;
 
     @GetMapping
     public ResponseEntity<List<ProductDTO>> getAllProducts() {
@@ -37,14 +41,19 @@ public class ProductController {
         return ResponseEntity.ok(service.updateProduct(id, dto));
     }
 
-    // File upload
     @PostMapping("/upload")
     @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<String> uploadImage(
+    public ResponseEntity<Map<String, String>> uploadImage(
             @RequestParam("file") org.springframework.web.multipart.MultipartFile file) {
-        // We need to inject FileStorageService here, but for now assuming it's
-        // available or we add it to constructor
-        // Wait, I need to add FileStorageService to the controller
-        return ResponseEntity.ok("File upload pending implementation in service injection");
+        String filename = fileStorageService.store(file);
+        
+        // Return a relative URL path that WebConfig exposes as a resource.
+        // E.g., /uploads/abcd_img.png
+        String fileDownloadUri = "/uploads/" + filename;
+        
+        Map<String, String> response = new HashMap<>();
+        response.put("imageUrl", fileDownloadUri);
+        
+        return ResponseEntity.ok(response);
     }
 }

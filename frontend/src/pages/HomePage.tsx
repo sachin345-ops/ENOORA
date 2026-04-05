@@ -47,9 +47,9 @@ export default function HomePage() {
                         <Link to="/shop" className="btn-primary !bg-forest text-white inline-flex items-center justify-center gap-2">
                             Shop the Harvest <ArrowRight className="w-4 h-4" />
                         </Link>
-                        <Link to="/story" className="btn-secondary !border-white/40 !text-white hover:!bg-white/10 inline-flex items-center justify-center">
+                        {/* <Link to="/story" className="btn-secondary !border-white/40 !text-white hover:!bg-white/10 inline-flex items-center justify-center">
                             Our Story
-                        </Link>
+                        </Link> */}
                     </div>
                 </div>
 
@@ -168,9 +168,9 @@ export default function HomePage() {
                             <p className="text-charcoal/70 leading-relaxed mb-8">
                                 Kala Namak Rice holds a unique place in Indian history. Grown in regions associated with ancient trade routes and spiritual traditions, it is believed to have been cultivated during the time of the Buddha and preserved through centuries of mindful agriculture.
                             </p>
-                            <Link to="/story" className="btn-secondary inline-flex items-center gap-2">
+                            {/* <Link to="/story" className="btn-secondary inline-flex items-center gap-2">
                                 Read Our Full Story <ArrowRight className="w-4 h-4" />
-                            </Link>
+                            </Link> */}
                         </div>
                         <div className="order-1 lg:order-2">
                             <div className="relative">

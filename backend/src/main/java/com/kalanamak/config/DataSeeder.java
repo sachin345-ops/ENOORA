@@ -1,9 +1,9 @@
 package com.kalanamak.config;
 
-import com.kalanamak.domain.Product;
-import com.kalanamak.domain.User;
-import com.kalanamak.repository.ProductRepository;
-import com.kalanamak.repository.UserRepository;
+import com.kalanamak.domain.*;
+import com.kalanamak.repository.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -18,6 +18,7 @@ public class DataSeeder {
 
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final OrderRepository orderRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Bean
@@ -35,7 +36,7 @@ public class DataSeeder {
                 p1.setOrigin("Siddharthnagar, UP");
                 p1.setNutritionInfo("{\"calories\": 350, \"protein\": \"8g\", \"fat\": \"0.5g\"}");
                 p1.setIsActive(true);
-                p1.setImageUrl("/images/knr-1kg.jpg");
+                p1.setImageUrl("/images/product-both-green.jpeg");
                 productRepository.save(p1);
 
                 Product p2 = new Product();
@@ -49,7 +50,7 @@ public class DataSeeder {
                 p2.setOrigin("Siddharthnagar, UP");
                 p2.setNutritionInfo("{\"calories\": 350, \"protein\": \"8g\", \"fat\": \"0.5g\"}");
                 p2.setIsActive(true);
-                p2.setImageUrl("/images/knr-5kg.jpg");
+                p2.setImageUrl("/images/product-both-maroon.jpeg");
                 productRepository.save(p2);
 
                 Product p3 = new Product();
@@ -63,7 +64,7 @@ public class DataSeeder {
                 p3.setOrigin("Siddharthnagar, UP");
                 p3.setNutritionInfo("{\"calories\": 350, \"protein\": \"8g\", \"fat\": \"0.5g\"}");
                 p3.setIsActive(true);
-                p3.setImageUrl("/images/knr-10kg.jpg");
+                p3.setImageUrl("/images/product-front-maroon.jpeg");
                 productRepository.save(p3);
             }
 
@@ -91,6 +92,42 @@ public class DataSeeder {
                 admin2.setIsMember(true);
                 admin2.setPoints(5000L);
                 userRepository.save(admin2);
+            }
+
+            if (orderRepository.count() == 0) {
+                User admin = userRepository.findByEmail("admin@kalanamak.com").orElse(null);
+                Product p1 = productRepository.findAll().get(0);
+
+                Order o1 = new Order();
+                o1.setUser(admin);
+                o1.setTotalAmount(p1.getPrice());
+                o1.setStatus(Order.OrderStatus.SHIPPED);
+                o1.setPaymentMethod(Order.PaymentMethod.RAZORPAY);
+                o1.setPaymentStatus("PAID");
+                o1.setTrackingNumber("ENO-TRACK-12345");
+                o1.setCourierPartner("Delhivery");
+                o1.setEstimatedDeliveryDate(LocalDate.now().plusDays(3));
+                
+                Address addr = Address.builder()
+                    .fullName("Admin User")
+                    .street("123 Heritage Lane")
+                    .city("Siddharthnagar")
+                    .state("Uttar Pradesh")
+                    .zipCode("272201")
+                    .phone("9999999999")
+                    .type(Address.AddressType.SHIPPING)
+                    .build();
+                o1.setShippingAddress(addr);
+
+                OrderItem item = OrderItem.builder()
+                    .order(o1)
+                    .product(p1)
+                    .quantity(1)
+                    .price(p1.getPrice())
+                    .build();
+                o1.setItems(java.util.List.of(item));
+
+                orderRepository.save(o1);
             }
         };
     }

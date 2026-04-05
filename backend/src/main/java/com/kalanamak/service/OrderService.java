@@ -150,6 +150,27 @@ public class OrderService {
         return mapToDTO(savedOrder);
     }
 
+    public OrderDTO updateTrackingInfo(Long orderId, String trackingNumber, String courierPartner, java.time.LocalDate estimatedDeliveryDate) {
+        Order order = orderRepository.findById(orderId).orElseThrow();
+        order.setTrackingNumber(trackingNumber);
+        order.setCourierPartner(courierPartner);
+        order.setEstimatedDeliveryDate(estimatedDeliveryDate);
+        Order savedOrder = orderRepository.save(order);
+        return mapToDTO(savedOrder);
+    }
+
+    public OrderDTO trackOrder(Long id, String email) {
+        Order order = orderRepository.findById(id).orElseThrow(() -> new RuntimeException("Order not found"));
+        
+        String associatedEmail = order.getUser() != null ? order.getUser().getEmail() : order.getGuestEmail();
+        
+        if (!associatedEmail.equalsIgnoreCase(email)) {
+            throw new RuntimeException("Email does not match this order");
+        }
+        
+        return mapToDTO(order);
+    }
+
     private OrderDTO mapToDTO(Order order) {
         return OrderDTO.builder()
                 .id(order.getId())
@@ -160,6 +181,10 @@ public class OrderService {
                 .status(order.getStatus().name())
                 .paymentMethod(order.getPaymentMethod() != null ? order.getPaymentMethod().name() : null)
                 .paymentId(order.getPaymentId())
+                .trackingNumber(order.getTrackingNumber())
+                .courierPartner(order.getCourierPartner())
+                .estimatedDeliveryDate(order.getEstimatedDeliveryDate())
+                .createdAt(order.getCreatedAt())
                 .shippingAddress(order.getShippingAddress() != null ? AddressDTO.builder()
                         .fullName(order.getShippingAddress().getFullName())
                         .street(order.getShippingAddress().getStreet())

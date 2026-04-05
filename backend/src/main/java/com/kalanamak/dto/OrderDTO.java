@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -21,6 +22,9 @@ public class OrderDTO {
     private String status;
     private String paymentMethod;
     private String paymentId;
+    private String trackingNumber;
+    private String courierPartner;
+    private LocalDate estimatedDeliveryDate;
     private AddressDTO shippingAddress;
     private List<OrderItemDTO> items;
     private LocalDateTime createdAt;

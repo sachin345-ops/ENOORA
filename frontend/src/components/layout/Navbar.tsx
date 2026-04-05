@@ -40,8 +40,9 @@ export function Navbar() {
                         <div className="hidden md:flex items-center space-x-10">
                             <Link to="/" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Home</Link>
                             <Link to="/shop" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Shop</Link>
-                            <Link to="/club" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Heritage Club</Link>
-                            <Link to="/story" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Our Story</Link>
+                            {/* <Link to="/club" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Heritage Club</Link> */}
+                            {/* <Link to="/story" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Our Story</Link> */}
+                            <Link to="/track" className="text-charcoal/80 hover:text-forest transition-colors font-sans text-[13px] tracking-[0.12em] uppercase font-medium">Track Order</Link>
                         </div>
 
                         {/* Right side */}
@@ -88,8 +89,9 @@ export function Navbar() {
                         <div className="px-6 py-6 space-y-4">
                             <Link onClick={() => setIsOpen(false)} to="/" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Home</Link>
                             <Link onClick={() => setIsOpen(false)} to="/shop" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Shop</Link>
-                            <Link onClick={() => setIsOpen(false)} to="/club" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Heritage Club</Link>
-                            <Link onClick={() => setIsOpen(false)} to="/story" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Our Story</Link>
+                            {/* <Link onClick={() => setIsOpen(false)} to="/club" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Heritage Club</Link> */}
+                            {/* <Link onClick={() => setIsOpen(false)} to="/story" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Our Story</Link> */}
+                            <Link onClick={() => setIsOpen(false)} to="/track" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">Track Order</Link>
                             <hr className="border-stone/20" />
                             {isAuthenticated ? (
                                 <Link onClick={() => setIsOpen(false)} to="/account" className="block text-charcoal hover:text-forest transition-colors font-sans text-sm tracking-[0.12em] uppercase font-medium py-2">My Account</Link>

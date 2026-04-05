@@ -38,6 +38,16 @@ export default function CheckoutPage() {
         },
     });
 
+    const loadRazorpayScript = () => {
+        return new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            document.body.appendChild(script);
+        });
+    };
+
     const onSubmit = async (data: CheckoutFormValues) => {
         setIsProcessing(true);
         try {
@@ -69,36 +79,86 @@ export default function CheckoutPage() {
             const orderId = orderResponse.data.id;
 
             if (data.paymentMethod === 'RAZORPAY') {
-                // 2. Simulated Online Payment Flow
                 toast.loading('Initializing secure payment gateway...', { id: 'payment-toast' });
+                
+                const res = await loadRazorpayScript();
+                if (!res) {
+                    toast.error('Razorpay SDK failed to load. Are you online?', { id: 'payment-toast' });
+                    setIsProcessing(false);
+                    return;
+                }
 
-                // Simulate calling /api/payments/create-order
+                // 2. Obtain real Razorpay Order ID from backend
                 const razorpayOrder = await api.post('/payments/create-order', { amount: amount * 100 });
+                if (razorpayOrder.data.error) {
+                    toast.error(razorpayOrder.data.error, { id: 'payment-toast' });
+                    setIsProcessing(false);
+                    return;
+                }
 
-                // Simulate Razorpay Modal Interaction
-                await new Promise(resolve => setTimeout(resolve, 2000));
+                const { id: rzpOrderId, amount: rzpAmount, currency, key } = razorpayOrder.data;
 
-                toast.loading('Processing payment...', { id: 'payment-toast' });
-                await new Promise(resolve => setTimeout(resolve, 1500));
+                const options = {
+                    key: key,
+                    amount: rzpAmount,
+                    currency: currency,
+                    name: 'ENOORA',
+                    description: 'Kala Namak Rice Order',
+                    order_id: rzpOrderId,
+                    handler: async function (response: any) {
+                        toast.loading('Verifying payment...', { id: 'payment-toast' });
+                        try {
+                            await api.post('/payments/verify', {
+                                orderId: orderId.toString(),
+                                razorpayOrderId: response.razorpay_order_id,
+                                razorpayPaymentId: response.razorpay_payment_id,
+                                razorpaySignature: response.razorpay_signature
+                            });
+                            
+                            toast.success('Payment Received! Harvest confirmed.', { id: 'payment-toast' });
+                            clearCart();
+                            navigate(`/order-success/${orderId}`);
+                        } catch (err) {
+                            toast.error('Payment verification failed!', { id: 'payment-toast' });
+                            setIsProcessing(false);
+                        }
+                    },
+                    prefill: {
+                        name: data.fullName,
+                        email: data.email,
+                        contact: data.phone
+                    },
+                    theme: {
+                        color: '#2d3a2b'
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            setIsProcessing(false);
+                            toast.dismiss('payment-toast');
+                        }
+                    }
+                };
 
-                // 3. Verify Payment
-                await api.post('/payments/verify', {
-                    orderId: orderId.toString(),
-                    razorpayOrderId: razorpayOrder.data.id,
-                    razorpayPaymentId: 'pay_mock_' + Math.random().toString(36).substring(7)
+                // Initialize the real popup
+                const paymentObject = new (window as any).Razorpay(options);
+                paymentObject.on('payment.failed', function (response: any) {
+                    toast.error('Payment failed: ' + response.error.description, { id: 'payment-toast' });
+                    setIsProcessing(false);
                 });
+                
+                paymentObject.open();
 
-                toast.success('Payment Received! Harvest confirmed.', { id: 'payment-toast' });
             } else {
-                toast.success('Order placed successfully!');
+                toast.success('Order placed successfully!', { id: 'payment-toast' });
+                clearCart();
+                navigate(`/order-success/${orderId}`);
+                setIsProcessing(false);
             }
 
-            clearCart();
-            navigate(`/order-success/${orderId}`);
-        } catch (error) {
+        } catch (error: any) {
             console.error('Checkout failed', error);
-            toast.error('Something went wrong during checkout. Please try again.', { id: 'payment-toast' });
-        } finally {
+            const errMsg = error?.response?.data?.error || 'Something went wrong during checkout. Please try again.';
+            toast.error(errMsg, { id: 'payment-toast' });
             setIsProcessing(false);
         }
     };

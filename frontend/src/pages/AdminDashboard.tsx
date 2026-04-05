@@ -1,6 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { useEffect, useState } from 'react';
-import api from '@/lib/axios';
+import api from '@/services/api';
 import {
     Package,
     ShoppingCart,
